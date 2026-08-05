@@ -1,0 +1,16 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+*.csproj
+*.sln
+*.user

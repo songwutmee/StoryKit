@@ -153,6 +153,18 @@ namespace StoryKit.Quest
         [Tooltip("Nested groups, evaluated with the same logic as the requirements above.")]
         [SerializeReference] public List<RequirementSet> groups = new();
 
+        /// <summary>
+        /// True when nothing has been authored here at all.
+        ///
+        /// Callers need this because an empty set evaluating to true is right
+        /// in one place and disastrous in another: empty prerequisites mean
+        /// "no restriction, go ahead", while empty failure conditions asked the
+        /// same question would fail the quest on the frame it started. Whoever
+        /// owns that distinction has to ask before evaluating, and everyone has
+        /// to ask the same way, which is why this counts nested groups too.
+        /// </summary>
+        public bool IsEmpty => requirements.Count == 0 && groups.Count == 0;
+
         public bool Evaluate(Blackboard board)
         {
             int passed = 0;

@@ -349,7 +349,11 @@ namespace StoryKit.Quest
                 string questId = _activeIds[i];
                 if (!_byId.TryGetValue(questId, out var quest)) continue;
 
-                if (quest.failConditions.requirements.Count > 0 &&
+                // Asking IsEmpty rather than counting requirements: a failure
+                // condition built only out of nested groups used to slip past
+                // the count here, so the quest could never fail and nothing
+                // said so.
+                if (!quest.failConditions.IsEmpty &&
                     quest.failConditions.Evaluate(StoryState.Global))
                 {
                     FailQuest(questId);

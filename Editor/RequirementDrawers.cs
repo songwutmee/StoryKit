@@ -194,9 +194,13 @@ namespace StoryKit.Editor
 
             StoryKitStyles.DrawPill(pillRect, LogicLabel(logicValue, minimum.intValue), color);
 
+            // "no rules" rather than "always true". The old wording described
+            // what Evaluate returns, which is only half the story: on a Fail
+            // When set an empty group is skipped entirely rather than passing,
+            // so "always true" read as "this quest fails the moment it starts".
             if (roomForCount)
                 GUI.Label(countRect,
-                    count == 0 ? "always true" : $"{count} rule" + (count > 1 ? "s" : ""),
+                    count == 0 ? "no rules" : $"{count} rule" + (count > 1 ? "s" : ""),
                     EditorStyles.miniLabel);
 
             if (GUI.Button(addRect, "+", EditorStyles.miniButton))

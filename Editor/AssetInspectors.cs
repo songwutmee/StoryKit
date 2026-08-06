@@ -71,10 +71,15 @@ namespace StoryKit.Editor
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("descriptionFallback"),
                     new GUIContent("Description"));
 
-                _showKeys = EditorGUILayout.Foldout(_showKeys,
-                    "Translation keys (only if you ship more than one language)", true);
+                // Kept short because a foldout label does not wrap, and the
+                // inspector is routinely docked narrow enough to clip it. The
+                // qualifier moved into the body, where it can wrap.
+                _showKeys = EditorGUILayout.Foldout(_showKeys, "Translation keys", true);
                 if (_showKeys)
                 {
+                    EditorGUILayout.LabelField(
+                        "Only needed if you ship in more than one language.",
+                        StoryKitStyles.Summary);
                     EditorGUILayout.PropertyField(serializedObject.FindProperty("titleKey"),
                         new GUIContent("Title key"));
                     EditorGUILayout.PropertyField(serializedObject.FindProperty("descriptionKey"),

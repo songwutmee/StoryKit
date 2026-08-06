@@ -8,6 +8,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `RequirementSet.IsEmpty`, so "nothing authored here" has one definition that
+  counts nested groups rather than being re-derived at each call site.
 - `StoryTimeScale`, the single owner of `Time.timeScale`. A counted stop for
   pausing and hit stop, with a separate base speed for slow motion underneath.
 - `StoryGraphTrigger.SetAimTarget`, so a first person raycast decides which
@@ -17,6 +19,20 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Character Database, Item Database and Localization Table assets could not be
+  opened at all: each class lived in a file of a different name, and Unity binds
+  a `.cs` file to the one class whose name matches it, so the inspector reported
+  a compile error that did not exist. The files are renamed to match.
+- Eleven components could not be added through the Add Component menu, for the
+  same reason: they shared a file with other classes. Each now has its own file.
+- A quest failure condition built only out of nested groups was skipped, so the
+  quest could never fail and nothing said so. The guard counted top level rules
+  and ignored groups.
+- A requirement group with nothing in it read as "always true" in the inspector,
+  which on a Fail When group suggested the quest fails the moment it starts. It
+  is skipped rather than passed, and now says "no rules".
+- The translation keys foldout was clipped in a narrow inspector, because a
+  foldout label does not wrap.
 - The cursor could be relocked while a menu still needed it. The pause manager
   and the Free Cursor node used to snapshot and restore `Cursor.lockState`
   themselves, which is stale as soon as anything else frees the cursor in

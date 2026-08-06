@@ -1,7 +1,7 @@
 # StoryKit
 
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)](#status)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue)](package.json)
 [![Unity](https://img.shields.io/badge/unity-6000.0%2B-black)](#requirements)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE.md)
 
